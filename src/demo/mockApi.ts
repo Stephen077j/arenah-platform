@@ -23,7 +23,8 @@ function responseFor(path: string, body?: any): any {
   if (path.includes('/promos')) return demoPromos;
   if (path.includes('/products')) {
     const module = new URL(path, 'http://demo.local').searchParams.get('module');
-    return (module ? demoProducts.filter(product => product.module === module) : demoProducts) as any;
+    const products = module ? demoProducts.filter(product => product.module === module) : demoProducts;
+    return products as any;
   }
   if (path.includes('/analytics')) return demoDashboard;
   if (path.includes('/notifications')) return [{ id: 'notif-001', title: 'Commande en préparation', message: 'Votre commande AR-2026-1042 est en cours de préparation.', read: false, created_at: '2026-08-10T18:45:00Z' }];

@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/sonner';
-import { ClientAuthProvider } from '@/client/lib/clientAuth';
 
 // Front Office (client self-service)
 import ClientLayout from '@/client/ClientLayout';
@@ -78,7 +77,6 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
     <LangProvider>
-    <ClientAuthProvider>
         <Toaster />
         <CookieBanner />
         <WhatsAppButton />
@@ -160,7 +158,6 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
-    </ClientAuthProvider>
     </LangProvider>
     </ThemeProvider>
   </QueryClientProvider>
