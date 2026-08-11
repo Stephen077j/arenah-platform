@@ -13,6 +13,35 @@ const pool = new Pool(db);
 const q  = (sql: string, p: unknown[] = []) => pool.query(sql, p);
 const id = () => crypto.randomUUID();
 
+/**
+ * Mots de passe des comptes de démonstration.
+ *
+ * Ce dépôt étant public, des valeurs écrites en dur ici donneraient à
+ * n'importe quel lecteur l'accès à une instance déployée. En développement on
+ * garde donc des valeurs commodes, mais en production le seed refuse de
+ * s'exécuter tant qu'elles ne sont pas fournies explicitement.
+ */
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+
+function seedPassword(envVar: string, devDefault: string): string {
+  const provided = process.env[envVar]?.trim();
+  if (provided) return provided;
+  if (IS_PRODUCTION) {
+    console.error(
+      `\n❌ ${envVar} est obligatoire quand NODE_ENV=production.\n` +
+      `   Les mots de passe de démonstration sont publics : les réutiliser en\n` +
+      `   production ouvrirait la plateforme à tout lecteur du dépôt.\n\n` +
+      `   Exemple :\n` +
+      `     SEED_ADMIN_PASSWORD='...' SEED_CLIENT_PASSWORD='...' npm run db:seed\n`
+    );
+    process.exit(1);
+  }
+  return devDefault;
+}
+
+const ADMIN_PASSWORD  = seedPassword('SEED_ADMIN_PASSWORD',  'Admin@2024!');
+const CLIENT_PASSWORD = seedPassword('SEED_CLIENT_PASSWORD', 'Client@2024!');
+
 // ─── helpers ───────────────────────────────────────────────────────────────
 async function upsertUser(email: string, fullname: string, phone: string, role: string, password: string, moduleAssigned?: string) {
   const hash = await bcrypt.hash(password, 10);
@@ -50,23 +79,23 @@ async function seed() {
 
   // ── 2. UTILISATEURS ADMIN ───────────────────────────────────────────────
   // Super admin — voit tout
-  await upsertUser('superadmin@arenah.mg',       'Super Admin Arenah',      '+261 34 00 00 01', 'super_admin',  'Admin@2024!');
+  await upsertUser('superadmin@arenah.mg',       'Super Admin Arenah',      '+261 34 00 00 01', 'super_admin',  ADMIN_PASSWORD);
   // Admin par module — chacun ne voit que son module
-  await upsertUser('admin.boutique@arenah.mg',   'Admin Boutique',          '+261 34 00 00 10', 'admin_module', 'Admin@2024!', 'boutique');
-  await upsertUser('admin.restaurant@arenah.mg', 'Admin Restaurant',        '+261 34 00 00 11', 'admin_module', 'Admin@2024!', 'restaurant');
-  await upsertUser('admin.hotel@arenah.mg',      'Admin Hôtel',             '+261 34 00 00 12', 'admin_module', 'Admin@2024!', 'hotel');
-  await upsertUser('admin.gym@arenah.mg',        'Admin Gym & Sport',       '+261 34 00 00 13', 'admin_module', 'Admin@2024!', 'gym');
-  await upsertUser('admin.salon@arenah.mg',      'Admin Salon Beauté',      '+261 34 00 00 14', 'admin_module', 'Admin@2024!', 'salon');
-  await upsertUser('admin.field@arenah.mg',      'Admin Terrains',          '+261 34 00 00 15', 'admin_module', 'Admin@2024!', 'field');
-  await upsertUser('admin.pool@arenah.mg',       'Admin Piscine',           '+261 34 00 00 16', 'admin_module', 'Admin@2024!', 'pool');
-  await upsertUser('admin.event@arenah.mg',      'Admin Événements',        '+261 34 00 00 17', 'admin_module', 'Admin@2024!', 'event');
-  await upsertUser('admin.spectacles@arenah.mg', 'Admin Spectacles',        '+261 34 00 00 18', 'admin_module', 'Admin@2024!', 'spectacles');
-  await upsertUser('admin.cybercafe@arenah.mg',  'Admin Cybercafé',         '+261 34 00 00 19', 'admin_module', 'Admin@2024!', 'cybercafe');
-  await upsertUser('admin.kids@arenah.mg',       'Admin Espace Kids',       '+261 34 00 00 20', 'admin_module', 'Admin@2024!', 'kids');
+  await upsertUser('admin.boutique@arenah.mg',   'Admin Boutique',          '+261 34 00 00 10', 'admin_module', ADMIN_PASSWORD, 'boutique');
+  await upsertUser('admin.restaurant@arenah.mg', 'Admin Restaurant',        '+261 34 00 00 11', 'admin_module', ADMIN_PASSWORD, 'restaurant');
+  await upsertUser('admin.hotel@arenah.mg',      'Admin Hôtel',             '+261 34 00 00 12', 'admin_module', ADMIN_PASSWORD, 'hotel');
+  await upsertUser('admin.gym@arenah.mg',        'Admin Gym & Sport',       '+261 34 00 00 13', 'admin_module', ADMIN_PASSWORD, 'gym');
+  await upsertUser('admin.salon@arenah.mg',      'Admin Salon Beauté',      '+261 34 00 00 14', 'admin_module', ADMIN_PASSWORD, 'salon');
+  await upsertUser('admin.field@arenah.mg',      'Admin Terrains',          '+261 34 00 00 15', 'admin_module', ADMIN_PASSWORD, 'field');
+  await upsertUser('admin.pool@arenah.mg',       'Admin Piscine',           '+261 34 00 00 16', 'admin_module', ADMIN_PASSWORD, 'pool');
+  await upsertUser('admin.event@arenah.mg',      'Admin Événements',        '+261 34 00 00 17', 'admin_module', ADMIN_PASSWORD, 'event');
+  await upsertUser('admin.spectacles@arenah.mg', 'Admin Spectacles',        '+261 34 00 00 18', 'admin_module', ADMIN_PASSWORD, 'spectacles');
+  await upsertUser('admin.cybercafe@arenah.mg',  'Admin Cybercafé',         '+261 34 00 00 19', 'admin_module', ADMIN_PASSWORD, 'cybercafe');
+  await upsertUser('admin.kids@arenah.mg',       'Admin Espace Kids',       '+261 34 00 00 20', 'admin_module', ADMIN_PASSWORD, 'kids');
   // Propriétaire, caissier & client démo
-  await upsertUser('proprietaire@arenah.mg',     'Propriétaire Arenah',     '+261 34 00 00 02', 'proprietaire', 'Admin@2024!');
-  await upsertUser('caissier@arenah.mg',         'Caissier Principal',      '+261 34 00 00 03', 'caissier',     'Admin@2024!');
-  await upsertUser('client@arenah.mg',           'Client Démo',             '+261 34 00 00 04', 'client',       'Client@2024!');
+  await upsertUser('proprietaire@arenah.mg',     'Propriétaire Arenah',     '+261 34 00 00 02', 'proprietaire', ADMIN_PASSWORD);
+  await upsertUser('caissier@arenah.mg',         'Caissier Principal',      '+261 34 00 00 03', 'caissier',     ADMIN_PASSWORD);
+  await upsertUser('client@arenah.mg',           'Client Démo',             '+261 34 00 00 04', 'client',       CLIENT_PASSWORD);
   console.log('✅  Utilisateurs créés (superadmin / propriétaire / 11 admins-module / caissier / client)');
 
   // ── 3. HÔTEL – descriptions & équipements ───────────────────────────────
@@ -228,13 +257,13 @@ async function seed() {
   });
 
   console.log('\n🔑  Comptes de connexion :');
-  console.log('   superadmin@arenah.mg       →  Admin@2024!  (super_admin)');
-  console.log('   proprietaire@arenah.mg     →  Admin@2024!  (proprietaire)');
-  console.log('   admin.<module>@arenah.mg   →  Admin@2024!  (admin_module)');
+  console.log(`   superadmin@arenah.mg       →  ${ADMIN_PASSWORD}  (super_admin)`);
+  console.log(`   proprietaire@arenah.mg     →  ${ADMIN_PASSWORD}  (proprietaire)`);
+  console.log(`   admin.<module>@arenah.mg   →  ${ADMIN_PASSWORD}  (admin_module)`);
   console.log('     modules : boutique, restaurant, hotel, gym, salon, field,');
   console.log('               pool, event, spectacles, cybercafe, kids');
-  console.log('   caissier@arenah.mg         →  Admin@2024!  (caissier)');
-  console.log('   client@arenah.mg           →  Client@2024! (client)');
+  console.log(`   caissier@arenah.mg         →  ${ADMIN_PASSWORD}  (caissier)`);
+  console.log(`   client@arenah.mg           →  ${CLIENT_PASSWORD} (client)`);
   console.log('\n✅  Seed terminé avec succès !\n');
 
   await pool.end();

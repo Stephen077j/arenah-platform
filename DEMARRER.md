@@ -56,16 +56,27 @@ npm run dev
 La connexion se fait via `/login` pour tous les rôles — il n'y a pas de page de
 connexion séparée pour l'administration.
 
+Les mots de passe sont ceux que le seed a utilisés. En développement, il
+applique des valeurs par défaut et les **affiche en fin d'exécution** —
+relancez `npm run db:seed` pour les revoir.
+
+En production, le seed refuse de démarrer tant que `SEED_ADMIN_PASSWORD` et
+`SEED_CLIENT_PASSWORD` ne sont pas fournis :
+
+```bash
+SEED_ADMIN_PASSWORD='...' SEED_CLIENT_PASSWORD='...' npm run db:seed
+```
+
 | Rôle | Email | Mot de passe |
 |------|-------|--------------|
-| Client | client@arenah.mg | `Client@2024!` |
-| Super Admin | superadmin@arenah.mg | `Admin@2024!` |
-| Propriétaire | proprietaire@arenah.mg | `Admin@2024!` |
-| Caissier | caissier@arenah.mg | `Admin@2024!` |
+| Client | client@arenah.mg | `SEED_CLIENT_PASSWORD` |
+| Super Admin | superadmin@arenah.mg | `SEED_ADMIN_PASSWORD` |
+| Propriétaire | proprietaire@arenah.mg | `SEED_ADMIN_PASSWORD` |
+| Caissier | caissier@arenah.mg | `SEED_ADMIN_PASSWORD` |
 
 ### Admins par module
 
-Un admin par module, chacun ne voit que le sien. Mot de passe pour tous : `Admin@2024!`
+Un admin par module, chacun ne voit que le sien, tous avec `SEED_ADMIN_PASSWORD`.
 
 | Email | Voit quoi |
 |-------|-----------|

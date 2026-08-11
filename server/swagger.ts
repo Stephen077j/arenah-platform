@@ -175,7 +175,7 @@ Chaque payload est signé : \`X-Arenah-Signature: sha256=<hmac>\`
                 type: 'object', required: ['email','password'],
                 properties: {
                   email:    { type: 'string', format: 'email', example: 'client@arenah.mg' },
-                  password: { type: 'string', example: 'Client@2024!' },
+                  password: { type: 'string', example: 'votre-mot-de-passe' },
                 },
               },
             }},
