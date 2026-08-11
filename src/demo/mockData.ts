@@ -4,21 +4,31 @@ import type { DashboardData } from '@/types/super-admin';
 export const DEMO_STORAGE_KEY = 'arenah_demo_state_v1';
 
 export const demoUser: User = {
-  id: 'usr-demo-001',
-  email: 'demo@arenah.app',
-  fullname: 'Amina Rakoto',
-  phone: '+261 34 12 345 67',
-  avatar_url: null,
-  role: 'client',
+  id: 'usr-demo-001', email: 'demo@arenah.app', fullname: 'Amina Rakoto', phone: '+261 34 12 345 67', avatar_url: null, role: 'client',
   profile: { bio: 'Cliente Arenah depuis 2024', address: 'Lot II M 45', city: 'Antananarivo', country: 'Madagascar' },
 };
 
+export const demoAccounts: User[] = [
+  demoUser,
+  { ...demoUser, id: 'usr-demo-002', email: 'client@arenah.app', fullname: 'Tiana Andriam', phone: '+261 32 45 678 90' },
+  { ...demoUser, id: 'usr-demo-003', email: 'vip@arenah.app', fullname: 'Lova Raveloson', phone: '+261 33 11 222 33', profile: { ...demoUser.profile, bio: 'Membre Arenah VIP' } },
+];
+
+export const demoStores = [
+  { id: 'store-001', name: 'Arenah Sports', module: 'boutique', category: 'Sport & lifestyle', city: 'Antananarivo', rating: 4.8, productIds: ['prod-001', 'prod-002', 'prod-006', 'prod-007'] },
+  { id: 'store-002', name: 'La Table Arenah', module: 'restaurant', category: 'Cuisine malgache & fusion', city: 'Antananarivo', rating: 4.9, productIds: ['prod-003', 'prod-004', 'prod-008', 'prod-009', 'prod-010'] },
+];
+
 export const demoProducts = [
-  { id: 'prod-001', name: 'Maillot Arenah domicile', price: 85000, category: 'Sport', module: 'boutique', image_url: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80', stock: 18, avg_rating: 4.8, review_count: 24, order_count: 46 },
-  { id: 'prod-002', name: 'Gourde inox Arenah', price: 45000, category: 'Accessoires', module: 'boutique', image_url: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&q=80', stock: 31, avg_rating: 4.6, review_count: 17, order_count: 35 },
-  { id: 'prod-003', name: 'Poulet braisé signature', price: 28000, category: 'Plats', module: 'restaurant', image_url: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=800&q=80', stock: 0, avg_rating: 4.9, review_count: 63, order_count: 112 },
-  { id: 'prod-004', name: 'Bowl fraîcheur avocat', price: 22000, category: 'Plats', module: 'restaurant', image_url: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80', stock: 0, avg_rating: 4.7, review_count: 41, order_count: 78 },
-  { id: 'prod-005', name: 'Massage relaxant 60 min', price: 65000, category: 'Soins', module: 'salon', image_url: null, stock: 0, avg_rating: 4.9, review_count: 29, order_count: 54 },
+  { id: 'prod-001', name: 'Maillot Arenah domicile', description: 'Maillot respirant aux couleurs du club.', price: 85000, category: 'Sport', module: 'boutique', store_id: 'store-001', image_url: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80', stock: 18, avg_rating: 4.8, review_count: 24, order_count: 46 },
+  { id: 'prod-002', name: 'Gourde inox Arenah', description: 'Gourde isotherme 500 ml.', price: 45000, category: 'Accessoires', module: 'boutique', store_id: 'store-001', image_url: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&q=80', stock: 31, avg_rating: 4.6, review_count: 17, order_count: 35 },
+  { id: 'prod-006', name: 'Sac banane urbain', description: 'Compact, pratique et résistant.', price: 55000, category: 'Accessoires', module: 'boutique', store_id: 'store-001', image_url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80', stock: 12, avg_rating: 4.7, review_count: 15, order_count: 28 },
+  { id: 'prod-007', name: 'Casquette Arenah noire', description: 'Casquette coton ajustable.', price: 35000, category: 'Sport', module: 'boutique', store_id: 'store-001', image_url: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80', stock: 24, avg_rating: 4.5, review_count: 12, order_count: 21 },
+  { id: 'prod-003', name: 'Poulet braisé signature', description: 'Poulet braisé, riz parfumé et achards maison.', price: 28000, category: 'Plats', module: 'restaurant', store_id: 'store-002', image_url: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=800&q=80', stock: 24, avg_rating: 4.9, review_count: 63, order_count: 112 },
+  { id: 'prod-004', name: 'Bowl fraîcheur avocat', description: 'Avocat, quinoa, légumes croquants et sauce citron.', price: 22000, category: 'Plats', module: 'restaurant', store_id: 'store-002', image_url: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80', stock: 18, avg_rating: 4.7, review_count: 41, order_count: 78 },
+  { id: 'prod-008', name: 'Ravitoto au porc confit', description: 'Recette traditionnelle mijotée lentement.', price: 26000, category: 'Plats', module: 'restaurant', store_id: 'store-002', image_url: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=80', stock: 15, avg_rating: 4.8, review_count: 37, order_count: 66 },
+  { id: 'prod-009', name: 'Tartelette mangue vanille', description: 'Dessert frais aux mangues de saison.', price: 14000, category: 'Desserts', module: 'restaurant', store_id: 'store-002', image_url: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80', stock: 10, avg_rating: 4.6, review_count: 19, order_count: 34 },
+  { id: 'prod-010', name: 'Jus gingembre citron', description: 'Boisson maison fraîche et légèrement épicée.', price: 9000, category: 'Boissons', module: 'restaurant', store_id: 'store-002', image_url: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&q=80', stock: 30, avg_rating: 4.7, review_count: 22, order_count: 48 },
 ];
 
 export const demoPromos = [

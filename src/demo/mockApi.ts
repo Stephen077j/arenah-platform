@@ -1,10 +1,13 @@
-import { demoDashboard, demoHomeFeed, demoProducts, demoPromos, demoShows, demoUser, readDemoState, writeDemoState } from './mockData';
+import { demoAccounts, demoDashboard, demoHomeFeed, demoProducts, demoPromos, demoShows, demoUser, readDemoState, writeDemoState } from './mockData';
 
 export const DEMO_MODE = true;
 
 function responseFor(path: string, body?: any): any {
   const state = readDemoState();
-  if (path === '/api/auth/login') return { token: 'demo-token', user: demoUser };
+  if (path === '/api/auth/login') {
+    const account = demoAccounts.find(item => item.email.toLowerCase() === String(body?.email || '').toLowerCase()) || demoUser;
+    return { token: 'demo-token', user: account };
+  }
   if (path === '/api/auth/register') return { token: 'demo-token', user: { ...demoUser, email: body?.email || demoUser.email, fullname: body?.fullname || demoUser.fullname } };
   if (path === '/api/auth/me') return state.user || demoUser;
   if (path === '/api/admin/sa-dashboard') return demoDashboard;
@@ -18,7 +21,10 @@ function responseFor(path: string, body?: any): any {
   if (path.includes('/orders')) return state.orders;
   if (path.includes('/bookings')) return state.bookings;
   if (path.includes('/promos')) return demoPromos;
-  if (path.includes('/products')) return { products: demoProducts, data: demoProducts };
+  if (path.includes('/products')) {
+    const module = new URL(path, 'http://demo.local').searchParams.get('module');
+    return (module ? demoProducts.filter(product => product.module === module) : demoProducts) as any;
+  }
   if (path.includes('/analytics')) return demoDashboard;
   if (path.includes('/notifications')) return [{ id: 'notif-001', title: 'Commande en préparation', message: 'Votre commande AR-2026-1042 est en cours de préparation.', read: false, created_at: '2026-08-10T18:45:00Z' }];
   if (path.includes('/settings') || path.includes('/config')) return { success: true, data: [], settings: {} };

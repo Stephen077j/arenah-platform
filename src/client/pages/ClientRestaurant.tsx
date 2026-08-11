@@ -16,6 +16,7 @@ import { useClientAuth } from '../lib/clientAuth';
 import { toast } from 'sonner';
 import ModuleBanner from '../components/ModuleBanner';
 import { RESTAURANT_SLIDES, getDishImage } from '../lib/bannerSlides';
+import { mockRequest } from '@/demo/mockApi';
 
 interface Product { id: string; name: string; description: string | null; price: number; category: string; stock: number; image_url: string | null; }
 interface ActivePromo { code: string; type: string; value: number; label: string; }
@@ -49,7 +50,7 @@ const ClientRestaurant = () => {
     Promise.all([
       productsApi.getAll('restaurant'),
       promosApi.getPublic('restaurant').catch(() => [] as ActivePromo[]),
-      fetch('/api/products/today-orders?module=restaurant').then(r => r.json()).catch(() => ({})),
+      mockRequest<Record<string, number>>('/api/products/today-orders?module=restaurant').catch(() => ({})),
     ]).then(([data, p, counts]) => {
       setProducts(data as Product[]);
       setPromos(p as ActivePromo[]);
