@@ -10,6 +10,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { formatPrice } from '../lib/clientStore';
+import { mockRequest } from '@/demo/mockApi';
 
 /* ── Countdown hook ──────────────────────────────────────────────────────── */
 function useCountdown(targetMs: number) {
@@ -107,7 +108,7 @@ interface FeedTestimonial {
 interface FeedService { module: string; bookings: number; }
 interface TonightShow { id: string; title: string; artist: string; date: string; time: string; venue: string; category: string; base_price: number; }
 
-/* ── CARTES PUBLICITAIRES EN VEDETTE ─────────────────────────────────────── */
+/* ── CARTES PUBLICITAIRES EN VEDETTE ──────────────────────────────────────�� */
 
 const FEATURED_CARDS = [
   {
@@ -168,8 +169,7 @@ const ClientHome = () => {
   const [recoReason, setRecoReason]   = useState('');
 
   useEffect(() => {
-    fetch('/api/home/feed')
-      .then(r => r.json())
+    mockRequest<any>('/api/home/feed')
       .then(data => {
         setProducts(data.top_products ?? []);
         setPromos(data.promos ?? []);
@@ -181,8 +181,7 @@ const ClientHome = () => {
 
     // Show ce soir
     const today = new Date().toISOString().slice(0, 10);
-    fetch(`/api/bookings/show/events?date=${today}`)
-      .then(r => r.json())
+    mockRequest<TonightShow[]>(`/api/bookings/show/events?date=${today}`)
       .then((shows: TonightShow[]) => {
         if (Array.isArray(shows) && shows.length > 0) setTonightShow(shows[0]);
       })
@@ -190,10 +189,9 @@ const ClientHome = () => {
 
     // Recommandations personnalisées (JWT optionnel)
     const token = localStorage.getItem('arenah_token');
-    fetch('/api/home/recommendations', {
+    mockRequest<any>('/api/home/recommendations', {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     })
-      .then(r => r.ok ? r.json() : null)
       .then(d => {
         if (!d) return;
         setReco(d.modules ?? []);
@@ -823,7 +821,7 @@ const ClientHome = () => {
         </div>
       </section>
 
-      {/* ══ NEWSLETTER ════════════════════════════════════════════════════ */}
+      {/* ══ NEWSLETTER ════════════════���═══════════════════════════════════ */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl bg-primary-gradient p-10 sm:p-14 text-white">
